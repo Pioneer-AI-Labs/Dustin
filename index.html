@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStock Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">📈</span>
+                <h1>TechStock Monitor</h1>
+            </div>
+            <div class="header-info">
+                <span class="live-indicator"></span>
+                <span>Live Demo</span>
+                <span class="last-updated" id="lastUpdated">Updated: --:--:--</span>
+            </div>
+        </header>
+
+        <div class="market-summary">
+            <div class="summary-card">
+                <span class="summary-label">NASDAQ</span>
+                <span class="summary-value" id="nasdaqValue">15,832.80</span>
+                <span class="summary-change positive" id="nasdaqChange">+1.24%</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">S&P 500</span>
+                <span class="summary-value" id="spValue">4,783.45</span>
+                <span class="summary-change positive" id="spChange">+0.89%</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">DOW</span>
+                <span class="summary-value" id="dowValue">37,545.33</span>
+                <span class="summary-change negative" id="dowChange">-0.12%</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search stocks...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="gainers">Gainers</button>
+                <button class="filter-btn" data-filter="losers">Losers</button>
+            </div>
+        </div>
+
+        <div class="stocks-grid" id="stocksGrid">
+            <!-- Stock cards will be injected here -->
+        </div>
+
+        <div class="chart-section">
+            <h2>Price Trends (24h)</h2>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+        </div>
+
+        <footer>
+            <p>Demo Application - Data is simulated for demonstration purposes</p>
+            <p>Built with vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
