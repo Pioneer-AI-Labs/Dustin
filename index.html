@@ -3,72 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechStock Monitor</title>
+    <title>RIDEFLOW - Premium Longboards</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
             <div class="logo">
-                <span class="logo-icon">📈</span>
-                <h1>TechStock Monitor</h1>
+                <span class="logo-icon">🛹</span>
+                <span class="logo-text">RIDEFLOW</span>
             </div>
-            <div class="header-info">
-                <span class="live-indicator"></span>
-                <span>Live Demo</span>
-                <span class="last-updated" id="lastUpdated">Updated: --:--:--</span>
-            </div>
-        </header>
-
-        <div class="market-summary">
-            <div class="summary-card">
-                <span class="summary-label">NASDAQ</span>
-                <span class="summary-value" id="nasdaqValue">15,832.80</span>
-                <span class="summary-change positive" id="nasdaqChange">+1.24%</span>
-            </div>
-            <div class="summary-card">
-                <span class="summary-label">S&P 500</span>
-                <span class="summary-value" id="spValue">4,783.45</span>
-                <span class="summary-change positive" id="spChange">+0.89%</span>
-            </div>
-            <div class="summary-card">
-                <span class="summary-label">DOW</span>
-                <span class="summary-value" id="dowValue">37,545.33</span>
-                <span class="summary-change negative" id="dowChange">-0.12%</span>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#boards" class="nav-link">Boards</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link cta-btn">Get Started</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
+    </nav>
 
-        <div class="controls">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search stocks...">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">RIDE THE</span>
+                    <span class="title-line gradient-text">FUTURE</span>
+                </h1>
+                <p class="hero-subtitle">Premium longboards engineered for speed, style, and pure adrenaline</p>
+                <div class="hero-buttons">
+                    <a href="#boards" class="btn btn-primary">Explore Boards</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
             </div>
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="gainers">Gainers</button>
-                <button class="filter-btn" data-filter="losers">Losers</button>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Riders Worldwide</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Board Models</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5★</span>
+                    <span class="stat-label">Customer Rated</span>
+                </div>
             </div>
         </div>
-
-        <div class="stocks-grid" id="stocksGrid">
-            <!-- Stock cards will be injected here -->
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
         </div>
+    </section>
 
-        <div class="chart-section">
-            <h2>Price Trends (24h)</h2>
-            <div class="chart-container">
-                <canvas id="priceChart"></canvas>
+    <!-- Boards Section -->
+    <section class="boards" id="boards">
+        <div class="section-header">
+            <h2 class="section-title">Our Collection</h2>
+            <p class="section-subtitle">Handcrafted boards for every riding style</p>
+        </div>
+        <div class="boards-grid">
+            <div class="board-card" data-aos="fade-up">
+                <div class="board-image">
+                    <div class="board-visual cruiser">🏄</div>
+                    <div class="board-badge">Popular</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">Street Cruiser</h3>
+                    <p class="board-desc">Perfect for urban commuting and carving through city streets</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Length:</strong> 38"</span>
+                        <span class="spec"><strong>Flex:</strong> Medium</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$189</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
             </div>
-            <div class="chart-legend" id="chartLegend"></div>
+
+            <div class="board-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="board-image">
+                    <div class="board-visual downhill">⚡</div>
+                    <div class="board-badge new">New</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">Downhill Beast</h3>
+                    <p class="board-desc">Built for speed demons. Maximum stability at high velocities</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Length:</strong> 42"</span>
+                        <span class="spec"><strong>Flex:</strong> Stiff</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$299</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="board-image">
+                    <div class="board-visual freestyle">🎯</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">Freestyle Pro</h3>
+                    <p class="board-desc">Versatile design for tricks, slides, and technical riding</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Length:</strong> 40"</span>
+                        <span class="spec"><strong>Flex:</strong> Medium-Stiff</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$249</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="board-image">
+                    <div class="board-visual dancer">💫</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">Dancing Board</h3>
+                    <p class="board-desc">Extra length for boardwalking and cross-stepping in style</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Length:</strong> 46"</span>
+                        <span class="spec"><strong>Flex:</strong> Flexy</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$279</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="board-image">
+                    <div class="board-visual carving">🌊</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">Carve Master</h3>
+                    <p class="board-desc">Deep turns and surf-like feel on pavement</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Length:</strong> 36"</span>
+                        <span class="spec"><strong>Flex:</strong> Medium</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$219</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="board-image">
+                    <div class="board-visual electric">⚙️</div>
+                    <div class="board-badge premium">Premium</div>
+                </div>
+                <div class="board-info">
+                    <h3 class="board-name">E-Glide Pro</h3>
+                    <p class="board-desc">Electric-powered with 25-mile range and app control</p>
+                    <div class="board-specs">
+                        <span class="spec"><strong>Top Speed:</strong> 28mph</span>
+                        <span class="spec"><strong>Range:</strong> 25mi</span>
+                    </div>
+                    <div class="board-footer">
+                        <span class="board-price">$899</span>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <footer>
-            <p>Demo Application - Data is simulated for demonstration purposes</p>
-            <p>Built with vanilla JavaScript</p>
-        </footer>
-    </div>
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2 class="section-title">Why RIDEFLOW?</h2>
+            <p class="section-subtitle">Engineered perfection in every detail</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="zoom-in">
+                <div class="feature-icon">🔥</div>
+                <h3 class="feature-title">Premium Materials</h3>
+                <p class="feature-desc">7-ply Canadian maple decks with reinforced fiberglass layers for ultimate durability</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-icon">⚙️</div>
+                <h3 class="feature-title">Pro Components</h3>
+                <p class="feature-desc">High-precision bearings, premium urethane wheels, and aerospace-grade trucks</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Custom Graphics</h3>
+                <p class="feature-desc">Unique artwork from renowned street artists. Your board, your statement</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Lifetime Warranty</h3>
+                <p class="feature-desc">We stand behind our quality with a comprehensive lifetime warranty on all decks</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-icon">🌍</div>
+                <h3 class="feature-title">Eco-Friendly</h3>
+                <p class="feature-desc">Sustainably sourced materials and carbon-neutral shipping on every order</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="feature-icon">📦</div>
+                <h3 class="feature-title">Free Shipping</h3>
+                <p class="feature-desc">Fast, free worldwide delivery. Your board arrives ready to ride in 3-5 days</p>
+            </div>
+        </div>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text" data-aos="fade-right">
+                <h2 class="section-title">Born From Passion</h2>
+                <p class="about-paragraph">Founded in 2015 by a crew of downhill riders in Southern California, RIDEFLOW emerged from a simple belief: longboarding deserves better.</p>
+                <p class="about-paragraph">Every board we craft is tested on the legendary hills of Malibu and perfected by our team of professional riders. We're not just selling boards—we're sharing our obsession.</p>
+                <p class="about-paragraph">From weekend cruisers to sponsored pros, we build for riders who demand the absolute best. No compromises. No shortcuts. Just pure performance.</p>
+                <div class="about-cta">
+                    <a href="#contact" class="btn btn-primary">Join The Crew</a>
+                </div>
+            </div>
+            <div class="about-visual" data-aos="fade-left">
+                <div class="visual-box">
+                    <div class="visual-content">
+                        <span class="visual-emoji">🏔️</span>
+                        <h3>Tested on Real Hills</h3>
+                        <p>Every design proven at 40+ mph</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/CTA Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-content" data-aos="fade-up">
+                <h2 class="section-title">Ready to Ride?</h2>
+                <p class="contact-subtitle">Join 50,000+ riders worldwide and experience the difference</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Name" class="form-input" required>
+                        <input type="email" placeholder="Email Address" class="form-input" required>
+                    </div>
+                    <input type="text" placeholder="Phone Number (optional)" class="form-input">
+                    <textarea placeholder="What type of riding are you into?" class="form-textarea" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary btn-large">Get Your Board</button>
+                </form>
+                <div class="social-links">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">YouTube</a>
+                    <a href="#" class="social-link">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>RIDEFLOW</h4>
+                <p>Premium longboards crafted for riders who demand excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#boards">All Boards</a></li>
+                    <li><a href="#boards">New Arrivals</a></li>
+                    <li><a href="#boards">Best Sellers</a></li>
+                    <li><a href="#boards">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Team Riders</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Sponsorship</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 RIDEFLOW. All rights reserved. | Built for riders, by riders.</p>
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
